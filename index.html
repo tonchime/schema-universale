@@ -32,6 +32,7 @@ main{padding:14px var(--sr) 56px var(--sl)}
 .pwrap{overflow:auto;border:1px solid var(--rule);touch-action:pan-x pan-y;overscroll-behavior:contain auto}
 .hint{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .pbox{position:relative;overflow:hidden}
+body.big:has(#poster:not([hidden])) main{padding-bottom:0}body.big .pbox{cursor:grab}body.big .pbox p,body.big .pbox .bib{cursor:auto}body.big .pbox.drag,body.big .pbox.drag *{cursor:grabbing;user-select:none}
 #sheet{position:absolute;left:0;top:0;transform-origin:0 0}
 .rin{max-width:760px;margin:0 auto}
 h1{font-size:1.6rem;line-height:1.2;margin:8px 0 4px}.sub{margin:0 0 18px;color:var(--muted)}
@@ -145,11 +146,14 @@ const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textCont
 
 /* Vergrößerung: echte Schrift, deshalb in jeder Stufe scharf */
 function zoom(n, cx = pw.clientWidth / 2, cy = pw.clientHeight / 2) {
-  const w0 = pb.offsetWidth || 1, h0 = pb.offsetHeight || 1, fx = (pw.scrollLeft + cx) / w0, fy = (pw.scrollTop + cy) / h0;
+  const t0 = pw.getBoundingClientRect().top, w0 = pb.offsetWidth || 1, h0 = pb.offsetHeight || 1, fx = (pw.scrollLeft + cx) / w0, fy = (pw.scrollTop + cy) / h0;
   z = Math.max(1, Math.min(12, n));
   const w = pw.clientWidth * z, k = w / W;
   pb.style.width = w + 'px'; pb.style.height = H * k + 'px'; sheet.style.transform = `scale(${k})`;
-  pw.style.maxHeight = z > 1.001 ? `calc(100dvh - ${$('.bar').offsetHeight + 28}px)` : '';
+  /* Vergrößert füllt der Rahmen genau den Rest des Fensters: der waagrechte Rollbalken bleibt sichtbar, die Seite selbst rollt nicht */
+  const big = z > 1.001; document.body.classList.toggle('big', big);
+  pw.style.maxHeight = big ? `max(220px, calc(100dvh - ${Math.ceil(pw.getBoundingClientRect().top + scrollY) + 8}px))` : '';
+  if (big) cy = Math.max(Math.min(40, cy), Math.min(cy + t0 - pw.getBoundingClientRect().top, pw.clientHeight - 40));
   $('#zval').textContent = Math.round(z * 100) + '%';
   pw.scrollLeft = fx * w - cx; pw.scrollTop = fy * H * k - cy;
 }
@@ -160,6 +164,19 @@ $('#zin').onclick = () => zoom(z * 1.5); $('#zout').onclick = () => zoom(z / 1.5
   pw.addEventListener('touchmove', e => { if (p && e.touches.length === 2) { e.preventDefault(); const r = pw.getBoundingClientRect(), t = e.touches;
     zoom(p.z * d(t) / p.d, (t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top) } }, { passive: false });
   pw.addEventListener('touchend', e => { if (e.touches.length < 2) p = null }); }
+/* Maus: auf freier Fläche ziehen verschiebt das Poster, auf Text wird weiterhin markiert */
+{ let g = null, moved = false;
+  const onText = e => { const c = document.caretRangeFromPoint?.(e.clientX, e.clientY), n = c ? c.startContainer : document.caretPositionFromPoint?.(e.clientX, e.clientY)?.offsetNode;
+    if (n?.nodeType !== 3) return false; const q = document.createRange(); q.selectNodeContents(n);
+    return [...q.getClientRects()].some(b => e.clientX >= b.left - 3 && e.clientX <= b.right + 3 && e.clientY >= b.top && e.clientY <= b.bottom) };
+  pb.addEventListener('pointerdown', e => { moved = false; if (e.pointerType !== 'mouse' || e.button || z <= 1.001 || onText(e)) return;
+    e.preventDefault(); getSelection().removeAllRanges(); g = [e.clientX, e.clientY, pw.scrollLeft, pw.scrollTop] });
+  pb.addEventListener('mousedown', e => { if (g) e.preventDefault() });
+  addEventListener('pointermove', e => { if (!g) return; if (!e.buttons) { g = null; pb.classList.remove('drag'); return }
+    const x = e.clientX - g[0], y = e.clientY - g[1]; if (!moved && Math.hypot(x, y) < 5) return;
+    moved = true; pb.classList.add('drag'); pw.scrollLeft = g[2] - x; pw.scrollTop = g[3] - y });
+  addEventListener('pointerup', () => { g = null; pb.classList.remove('drag') });
+  addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopPropagation() } }, true); }
 /* Titel in der Leiste nur zeigen, wenn er ganz hineinpasst */
 function fitTitle() { const t = $('.bar .t'); t.style.visibility = ''; if (t.scrollWidth > t.clientWidth || t.scrollHeight > 31) t.style.visibility = 'hidden' }
 document.fonts?.ready.then(fitTitle);

@@ -2,4 +2,4 @@
 
 Pagina web del poster: https://tonchime.github.io/schema-universale/
 
-Versione 17 · 23.12.2026
+Versione 18 · 23.12.2026

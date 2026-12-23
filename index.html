@@ -149,13 +149,16 @@ $('#zin').onclick = () => zoom(z * 1.5); $('#zout').onclick = () => zoom(z / 1.5
   pw.addEventListener('touchmove', e => { if (p && e.touches.length === 2) { e.preventDefault(); const r = pw.getBoundingClientRect(), t = e.touches;
     zoom(p.z * d(t) / p.d, (t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top) } }, { passive: false });
   pw.addEventListener('touchend', e => { if (e.touches.length < 2) p = null }); }
-addEventListener('resize', () => { if (view === 'poster') zoom(z) });
+/* Titel in der Leiste nur zeigen, wenn er ganz hineinpasst */
+function fitTitle() { const t = $('.bar .t'); t.style.visibility = ''; if (t.scrollWidth > t.clientWidth) t.style.visibility = 'hidden' }
+document.fonts?.ready.then(fitTitle);
+addEventListener('resize', () => { fitTitle(); if (view === 'poster') zoom(z) });
 
 function show(v, y) {
   keep(); view = v; closeAll();
   V.forEach(k => { $('#' + k).hidden = k !== v });
   document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-current', b.dataset.v === v));
-  $('#zoom').hidden = v !== 'poster';
+  $('#zoom').hidden = v !== 'poster'; fitTitle();
   if (v === 'poster') { zoom(z); [pw.scrollLeft, pw.scrollTop] = pxy }
   scrollTo(0, y ?? pos[v] ?? +(mem.get('y-' + v) || 0));
 }

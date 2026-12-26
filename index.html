@@ -20,7 +20,7 @@ a{color:var(--green)} button,a{touch-action:manipulation}
 .bar{position:sticky;top:0;z-index:8;background:var(--green);color:#fff;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) var(--sr) 8px var(--sl);font-size:14px}
 .bar .t{flex:1 1 0;min-width:0;height:30px;align-content:center;font-weight:600;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{font:600 13px/18px var(--sans);color:#fff;background:transparent;border:1px solid #fff;border-radius:6px;padding:6px 10px;cursor:pointer}
-.bar .lang{display:inline-flex;gap:4px;flex:none;position:relative}.bar .lt{font:600 13px/18px var(--sans);min-width:34px;padding:6px 0;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;text-align:center}.bar .lt.cur{background:#fff;color:var(--green)}.bar .lt.soon{border-color:rgba(255,255,255,.45);color:rgba(255,255,255,.75)}
+.bar .lang{display:inline-flex;gap:4px;flex:none;position:relative}.bar .lt{font:600 13px/18px var(--sans);min-width:34px;padding:6px 0;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;text-align:center}.bar .lt.cur{background:#fff;color:var(--green)}.bar a.lt{display:inline-block;box-sizing:border-box;text-decoration:none}.bar .lt.soon{border-color:rgba(255,255,255,.45);color:rgba(255,255,255,.75)}
 .lhint{position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;font-size:13px;background:var(--ink);color:var(--paper);padding:5px 9px;border-radius:6px;z-index:20}
 .seg{display:inline-flex;border:1px solid #fff;border-radius:6px;overflow:hidden}
 .bar .seg button{font:600 13px/1.3 var(--sans);border:0;border-radius:0;padding:6px 11px}.bar .seg button+button{border-left:1px solid rgba(255,255,255,.45)}
@@ -99,23 +99,23 @@ blockquote{margin:4px 0;padding:8px 12px;background:var(--hl);line-height:1.5}
 <style>
 #sheet *{box-sizing:border-box;margin:0;padding:0}
 #sheet{width:420mm;height:297mm;background:#ffffff;-webkit-print-color-adjust:exact;}
-#sheet{position:relative;font:400 14.7px/1.25 OS;color:#162f33}
+#sheet{position:relative;font:400 calc(14.7px*var(--tz,1))/1.25 OS;color:#162f33}
 #sheet > div{position:absolute}
 #sheet a{text-decoration:none}
-#sheet .title{font-size:32px;line-height:40px}
-#sheet .oo{font-size:14.7px;line-height:24px;color:#506467}
-#sheet .cred{font-size:14.7px;line-height:19px;text-align:right}
+#sheet .title{font-size:calc(32px*var(--tz,1));line-height:calc(40px*var(--tzl,1))}
+#sheet .oo{font-size:calc(14.7px*var(--tz,1));line-height:calc(24px*var(--tzl,1));color:#506467}
+#sheet .cred{font-size:calc(14.7px*var(--tz,1));line-height:calc(19px*var(--tzl,1));text-align:right}
 #sheet .avv{display:block;margin-top:5px}
 #sheet .rule{border-top:2px solid #006248}
 #sheet .hair{border-top:1px solid rgba(22,47,51,.24)}
-#sheet .head{background:#006248;color:#ffffff;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center}
-#sheet .head2{background:#d5e5de;color:#006248;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
-#sheet .top{border:1.5px solid #506467;font-size:16px;display:flex;align-items:center;justify-content:center}
+#sheet .head{background:#006248;color:#ffffff;font-weight:600;font-size:calc(17px*var(--tz,1));display:flex;align-items:center;justify-content:center}
+#sheet .head2{background:#d5e5de;color:#006248;font-weight:600;font-size:calc(15px*var(--tz,1));display:flex;align-items:center;justify-content:center}
+#sheet .top{border:1.5px solid #506467;font-size:calc(16px*var(--tz,1));display:flex;align-items:center;justify-content:center}
 #sheet .g0{--f:#fbf3da;--l:#c79a3a;--t:#f0d99b;--d:#8a5a10}
 #sheet .g1{--f:#e6f0ea;--l:#3f8a6d;--t:#b5d8c7;--d:#006248}
 #sheet .g2{--f:#f0e8df;--l:#9a7350;--t:#dcc5ae;--d:#8a5020}
 #sheet .lad{background:var(--f);border-left:4px solid var(--l)}
-#sheet .num{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16.5px;padding-left:4px}
+#sheet .num{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(16.5px*var(--tz,1));padding-left:4px}
 #sheet .n0{color:#8a5a10}
 #sheet .n1{color:#006248}
 #sheet .n2{color:#8a5020}
@@ -125,8 +125,8 @@ blockquote{margin:4px 0;padding:8px 12px;background:var(--hl);line-height:1.5}
 #sheet .nw{white-space:nowrap}
 #sheet .cell{display:flex;align-items:center;white-space:nowrap}
 #sheet .panel p{letter-spacing:-.2px}
-#sheet .q{font-style:normal;color:#006248;font-weight:700;font-size:14.7px;margin-left:2px}
-#sheet .regola{display:flex;justify-content:flex-end;align-items:center;font-size:15px}
+#sheet .q{font-style:normal;color:#006248;font-weight:700;font-size:calc(14.7px*var(--tz,1));margin-left:2px}
+#sheet .regola{display:flex;justify-content:flex-end;align-items:center;font-size:calc(15px*var(--tz,1))}
 #sheet .soglia{background:#ffffff;border:1.5px dashed #3f8a6d;color:#0b5a44;padding:1px 6px 1px 7px;margin-left:8px}
 #sheet .sogliac{display:flex;align-items:center;line-height:1.2}
 #sheet .sogliac span{color:#8a5020}
@@ -147,9 +147,9 @@ blockquote{margin:4px 0;padding:8px 12px;background:var(--hl);line-height:1.5}
 #sheet .g12{background:linear-gradient(#e6f0ea 58%,#f0e8df 70%);border-left:4px solid;border-image:linear-gradient(#3f8a6d 58%,#9a7350 70%) 1}
 #sheet .io{background:linear-gradient(#c79a3a 42%,#3f8a6d 58%) 0 0/4px 100% no-repeat,linear-gradient(#fbf3da 42%,#e6f0ea 58%);display:flex;align-items:center;gap:4px;padding-left:10px}
 #sheet .panel.ct{justify-content:flex-start}
-#sheet .panel.due p.tit{white-space:normal;line-height:18.5px}
+#sheet .panel.due p.tit{white-space:normal;line-height:calc(18.5px*var(--tzl,1))}
 #sheet .g12b{background:linear-gradient(#e6f0ea 80%,#f0e8df 98%);border-left:4px solid;border-image:linear-gradient(#3f8a6d 80%,#9a7350 98%) 1}
-#sheet .panel p.tit{font-weight:600;background:var(--t);margin:0 0 0 -6px;padding:2px 0 2px 6px;line-height:20px;white-space:nowrap}
+#sheet .panel p.tit{font-weight:600;background:var(--t);margin:0 0 0 -6px;padding:2px 0 2px 6px;line-height:calc(20px*var(--tzl,1));white-space:nowrap}
 #sheet /* vier Welten als Titel im Kasten (Tony 23.12.2026) */
 .in{padding-left:0}
 #sheet .panel p.neb{font-style:italic}
@@ -158,17 +158,17 @@ blockquote{margin:4px 0;padding:8px 12px;background:var(--hl);line-height:1.5}
 #sheet /* seit v45 (Tony): alle Glieder links,#sheet nur die drei Seelenglieder hinter der Klammer */
 .io>p{align-self:stretch;margin:10px 0 10px -6px;padding-left:6px;width:51px;flex:none;display:flex;align-items:center;font-weight:600;background:linear-gradient(#f0d99b 42%,#b5d8c7 58%)}
 #sheet .io i{width:5px;height:64px;border:1px solid #506467;border-right:0}
-#sheet .io p{line-height:23px;letter-spacing:-.2px}
+#sheet .io p{line-height:calc(23px*var(--tzl,1));letter-spacing:-.2px}
 #sheet .qr{display:flex;gap:14px;align-items:center;line-height:1.24}
 #sheet .qr svg{flex:none}
 #sheet .qh{color:#506467}
-#sheet .bibh{font-weight:600;font-size:17px;color:#006248}
-#sheet .bcol{font-size:14.7px;line-height:1.23}
+#sheet .bibh{font-weight:600;font-size:calc(17px*var(--tz,1));color:#006248}
+#sheet .bcol{font-size:calc(14.7px*var(--tz,1));line-height:1.23}
 #sheet .bib{display:flex;margin-bottom:2px}
 #sheet .bib b{color:#006248;width:33px;flex:none}
 #sheet .bib u{text-decoration:none;white-space:nowrap}
 #sheet .bib span{color:#506467}
-#sheet .ver{text-align:right;color:#506467;font-size:14.7px}
+#sheet .ver{text-align:right;color:#506467;font-size:calc(14.7px*var(--tz,1))}
 
 #sheet,#sheet .gap,#sheet .ponte{background:#fffdf7} /* Papierton der ersten Webseite; im Druck bleibt Weiß */
 #sheet .q{position:relative}#sheet .q::after{content:"";position:absolute;inset:-10px -8px}
@@ -205,7 +205,7 @@ document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
 })();
 </script>
- <span class="lang notranslate" translate="no" role="group" aria-label="Lingua"><span class="lt cur" lang="it" aria-current="true">IT</span><button type="button" class="lt soon" aria-disabled="true" lang="de" data-hint="Deutsch: in Vorbereitung" title="Deutsch: in Vorbereitung">DE</button><button type="button" class="lt soon" aria-disabled="true" lang="en" data-hint="English: in preparation" title="English: in preparation">EN</button><span class="lhint" id="lhint" role="status" hidden></span></span>
+ <span class="lang notranslate" translate="no" role="group" aria-label="Lingua"><span class="lt cur" lang="it" aria-current="true">IT</span><a class="lt" lang="de" href="de/" title="Deutsch">DE</a><a class="lt" lang="en" href="en/" title="English">EN</a><span class="lhint" id="lhint" role="status" hidden></span></span>
  <span class="t notranslate" translate="no" id="cur">La costituzione dei mondi e dell’uomo</span>
  <span class="zoom notranslate" translate="no" id="zoom"><button type="button" id="zout" aria-label="Riduci">−</button><output id="zval">100%</output><button type="button" id="zin" aria-label="Ingrandisci">+</button></span>
  <button type="button" id="ib" class="notranslate" translate="no" aria-expanded="false" aria-controls="im" aria-label="Info" title="Info">?</button>
@@ -226,6 +226,22 @@ const $ = s => document.querySelector(s), V = ['poster', 'lettura', 'fonti'], po
 let view = null, z = 1, pxy = [0, 0];
 const pw = $('#pw'), pb = $('#pb'), sheet = $('#sheet'), pop = $('#pop');
 const mem = { get: k => { try { return sessionStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch {} } };
+/* Manche Geräte vergrößern nur die Schrift, nicht die Felder (Android: die Schriftgröße des Systems wirkt in der Web-Ansicht einer App; Firefox: «Schriftgröße»).
+   Das Blatt hat feste Felder, deshalb bleibt seine Schrift so groß wie entworfen: gemessen wird, wie hoch 100 px wirklich erscheinen, und das Blatt rechnet mit dem
+   Kehrwert (--tz für die Schrift, --tzl für Zeilenhöhen in px). Der übrige Text der Seite folgt der Einstellung des Geräts. */
+function tz() {
+  const R = document.documentElement, h = s => { const e = document.createElement('div');
+    e.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;margin:0;padding:0;border:0;font-family:sans-serif;' + s; e.textContent = 'X';
+    document.body.append(e); const v = e.getBoundingClientRect().height / 100; e.remove(); return v > .3 && v < 5 ? v : 1 };
+  R.style.removeProperty('--tz'); R.style.removeProperty('--tzl');
+  const f = h('font-size:100px;line-height:1'), g = h('font-size:20px;line-height:100px');
+  if (Math.abs(f - 1) > .015) R.style.setProperty('--tz', (1 / f).toFixed(4));
+  if (Math.abs(g - 1) > .015) R.style.setProperty('--tzl', (1 / g).toFixed(4));
+  /* Gegenprobe: stimmt das Ergebnis nicht, bleibt alles, wie es war */
+  if (Math.abs(h('font-size:calc(100px*var(--tz,1));line-height:1') - 1) > .03) R.style.removeProperty('--tz');
+  if (Math.abs(h('font-size:20px;line-height:calc(100px*var(--tzl,1))') - 1) > .03) R.style.removeProperty('--tzl');
+}
+tz();
 const keep = () => { if (view) { if (view === 'poster') pxy = [pw.scrollLeft, pw.scrollTop]; pos[view] = scrollY; mem.set('y-' + view, scrollY); mem.set('view', view) } };
 const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e };
 
@@ -269,7 +285,7 @@ function cur() { if (view !== 'fonti') return; let c = null; for (const s of sec
 addEventListener('scroll', cur, { passive: true });
 function fitTitle() { const t = $('.bar .t'); t.style.visibility = ''; if (view === 'fonti') { t.classList.remove('k'); return cur() } t.textContent = titolo; t.classList.remove('k'); if (t.scrollWidth > t.clientWidth || t.scrollHeight > 31) { t.classList.add('k'); if (t.clientWidth < 80) t.style.visibility = 'hidden' } }
 document.fonts?.ready.then(fitTitle);
-addEventListener('resize', () => { fitTitle(); if (view === 'poster') zoom(z) });
+addEventListener('resize', () => { tz(); fitTitle(); if (view === 'poster') zoom(z) });
 
 function show(v, y) {
   keep(); view = v; closeAll();

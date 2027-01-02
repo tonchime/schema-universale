@@ -324,10 +324,12 @@ function show(v, y) {
 }
 function closeAll() { pop.hidden = true; [['#ib', '#im'], ['#sb', '#sm']].forEach(([b, m]) => { $(m).hidden = true; $(b).setAttribute('aria-expanded', false) }) }
 /* „Torna indietro“: nach einem Sprung zurück an die Stelle, von der man gekommen ist (auch nach mehreren Sprüngen) */
-let snap = null, ret = null;
-const back = $('#back'), hideBack = () => { ret = null; back.hidden = true }, showBack = () => { ret ??= snap; back.hidden = !ret };
-addEventListener('click', () => { snap = view && { v: view, y: scrollY, p: [pw.scrollLeft, pw.scrollTop] } }, true);
-back.onclick = () => { const r = ret; hideBack(); history.pushState(null, '', '#' + r.v); show(r.v, r.y); if (r.v === 'poster') [pw.scrollLeft, pw.scrollTop] = r.p };
+/* Jeder Sprung legt seine Ausgangsstelle auf einen Stapel, die Taste holt die letzte zurück (Tony 2.1.2027). Ohne frischen Klick war es die Zurück-Taste des Geräts: dann entfällt der oberste Eintrag */
+let snap = null, stack = [];
+const back = $('#back'), hideBack = () => { stack = []; back.hidden = true },
+  showBack = () => { if (snap && performance.now() - snap.t < 1500) stack.push(snap); else stack.pop(); snap = null; back.hidden = !stack.length };
+addEventListener('click', () => { snap = view && { t: performance.now(), v: view, y: scrollY, p: [pw.scrollLeft, pw.scrollTop] } }, true);
+back.onclick = () => { const r = stack.pop(); snap = null; back.hidden = !stack.length; history.pushState(null, '', '#' + r.v); show(r.v, r.y); if (r.v === 'poster') [pw.scrollLeft, pw.scrollTop] = r.p };
 function route() {
   const h = location.hash.slice(1).replace(/^fonte-([a-il])$/, (_, x) => 'fonte-' + ALT[x]), t = h && !V.includes(h) && document.getElementById(h);
   if (t && $('#fonti').contains(t)) { show('fonti', 0); const b = t.closest('.hl') || t; b.scrollIntoView();
@@ -357,7 +359,7 @@ function openPop(i, e, a) {
 document.addEventListener('click', e => {
   /* Bildausschnitt einer Note: zur Stelle im Schema weiter unten, die gemeinten Nummern leuchten auf */
   const sj = e.target.closest('a.sj');
-  if (sj) { e.preventDefault(); closeAll(); const ms = sj.dataset.ms.split(',').map(i => $(`.schema a[data-m="${i}"]`)); ret = null; showBack();
+  if (sj) { e.preventDefault(); closeAll(); const ms = sj.dataset.ms.split(',').map(i => $(`.schema a[data-m="${i}"]`)); showBack();
     const ys = ms.map(m => m.getBoundingClientRect()), a = Math.min(...ys.map(r => r.top)), b = Math.max(...ys.map(r => r.bottom)), f = $('.bar').offsetHeight, h = innerHeight - f;
     scrollTo({ top: scrollY + (b - a < h - 40 ? (a + b) / 2 - f - h / 2 : a - f - 40), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     ms.forEach(m => m.classList.add('on')); setTimeout(() => ms.forEach(m => m.classList.remove('on')), 5200); return }
@@ -374,7 +376,7 @@ document.addEventListener('click', e => {
     if (n) { e.preventDefault(); openPop(+n.dataset.m, e, n); return }
   }
   if (q) { e.preventDefault(); openPop(+q.dataset.m, e, q); return }
-  if (g) { e.preventDefault(); go('poster'); setTimeout(() => { const m = sheet.querySelector(`[data-m="${g.dataset.go}"]`); if (z < 2.5 && innerWidth < 900) zoom(4);
+  if (g) { e.preventDefault(); const st = stack; go('poster'); setTimeout(() => { stack = st; const m = sheet.querySelector(`[data-m="${g.dataset.go}"]`); if (z < 2.5 && innerWidth < 900) zoom(4);
       const r = m.getBoundingClientRect(), b = pw.getBoundingClientRect(); pw.scrollLeft += r.left - b.left - pw.clientWidth / 2; pw.scrollTop += r.top - b.top - pw.clientHeight / 2;
       m.classList.add('on'); setTimeout(() => m.classList.remove('on'), 4000); showBack() }, 60); return }
   if (!e.target.closest('.pop,.menu')) closeAll();
